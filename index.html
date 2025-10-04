@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Accessible, responsive multimedia page with custom media controls." />
+  <title>Rowing Media Demo</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <h1>Rowing by the Water</h1>
+    <p class="tagline">Audio &amp; video on a responsive page with custom controls</p>
+  </header>
+
+  <main id="content" class="content" role="main">
+    <section class="hero" aria-label="Intro">
+      <div class="overlay-card">
+        <h2>Sing Along &amp; Learn</h2>
+        <p>Semantic HTML, responsive background, and files in more than one format so it can play in many browsers.</p>
+      </div>
+    </section>
+
+    <section class="media-section" aria-labelledby="audio-title">
+      <h2 id="audio-title">Audio: “Row, Row, Row Your Boat”</h2>
+
+      <article class="audio-block" aria-labelledby="a1-label">
+        <h3 id="a1-label">Audio #1 (MP3 primary, OGG fallback)</h3>
+        <audio controls preload="metadata">
+          <source src="assets/rowboat1.mp3" type="audio/mpeg">
+          <source src="assets/rowboat1.ogg" type="audio/ogg">
+          Your browser does not support the audio element.
+        </audio>
+      </article>
+
+      <article class="audio-block" aria-labelledby="a2-label">
+        <h3 id="a2-label">Audio #2 (OGG primary, MP3 fallback)</h3>
+        <audio controls preload="metadata" loop>
+          <source src="assets/rowboat2.ogg" type="audio/ogg">
+          <source src="assets/rowboat2.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </article>
+    </section>
+
+    <section class="media-section" aria-labelledby="video-title">
+      <h2 id="video-title">Short Rowing Video (Custom Controls)</h2>
+      <figure class="video-player" role="group" aria-label="Custom video player">
+        <video id="video" preload="metadata" poster="assets/video-poster.jpg">
+          <source src="assets/rowing.mp4" type="video/mp4">
+          <source src="assets/rowing.webm" type="video/webm">
+          Your browser does not support HTML5 video.
+        </video>
+
+        <div class="controls" role="toolbar" aria-label="Video controls">
+          <button id="playPause" class="btn" aria-label="Play or pause">►</button>
+          <div class="time">
+            <span id="currentTime" aria-label="Current time">0:00</span>
+            <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek slider">
+            <span id="duration" aria-label="Duration">0:00</span>
+          </div>
+          <div class="volume">
+            <button id="mute" class="btn" aria-label="Mute or unmute">🔊</button>
+            <input id="volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume slider">
+          </div>
+          <label class="speed">Speed
+            <select id="playbackRate" aria-label="Playback speed">
+              <option value="0.75">0.75×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.25">1.25×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+          <button id="fullscreen" class="btn" aria-label="Fullscreen">⛶</button>
+        </div>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>Background image is an original water-themed SVG. Replace <code>assets/bg.svg</code> if you want.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
